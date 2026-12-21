@@ -20,8 +20,7 @@ jobs:
 
       - name: Fix gradlew line endings and permissions
         run: |
-          apt-get update -qq && apt-get install -y -qq dos2unix
-          dos2unix gradlew
+          sed -i 's/\r$//' gradlew
           chmod +x gradlew
 
       - name: Build Debug APK
