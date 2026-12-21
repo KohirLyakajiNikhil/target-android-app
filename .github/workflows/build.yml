@@ -18,9 +18,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Fix gradlew line endings and permissions
+      - name: Fix gradlew CRLF line endings
         run: |
-          sed -i 's/\r$//' gradlew
+          tr -d '\r' < gradlew > gradlew.tmp && mv gradlew.tmp gradlew
           chmod +x gradlew
 
       - name: Build Debug APK
