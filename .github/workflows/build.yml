@@ -18,9 +18,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Fix line endings and permissions
+      - name: Fix gradlew line endings and permissions
         run: |
-          sed -i 's/\r$//' gradlew
+          apt-get update -qq && apt-get install -y -qq dos2unix
+          dos2unix gradlew
           chmod +x gradlew
 
       - name: Build Debug APK
