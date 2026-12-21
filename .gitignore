@@ -1,0 +1,6 @@
+*.hprof
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
